@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --soil-dark: #1a1208;
+  --soil-mid: #3d2b12;
+  --earth-amber: #c97d2a;
+  --earth-light: #f5d07a;
+  --green-4: #2e7d32;
+  --green-3: #d4882a;
+  --red-2: #b84c2a;
+  --red-1: #8a2010;
+  --cream: #f5ede0;
+  --cream-dark: #ede0c8;
+  --text-main: #1a1208;
+  --text-muted: #5a4530;
+  --warn-bg: #fff8e1;
+  --warn-border: #f9a825;
+}
+
+@theme {
+  --color-soil-dark: var(--soil-dark);
+  --color-soil-mid: var(--soil-mid);
+  --color-earth-amber: var(--earth-amber);
+  --color-earth-light: var(--earth-light);
+  --color-green-4: var(--green-4);
+  --color-green-3: var(--green-3);
+  --color-red-2: var(--red-2);
+  --color-red-1: var(--red-1);
+  --color-cream: var(--cream);
+  --color-cream-dark: var(--cream-dark);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-border: var(--warn-border);
+  
+  --font-serif: 'DM Serif Display', serif;
+  --font-sans: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text-main);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(ellipse at 20% 50%, rgba(201,125,42,.07) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(74,124,89,.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fadeUp {
+  animation: fadeUp 0.4s ease;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.35s ease both;
+}
+
+/* Reset number input spin buttons */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
